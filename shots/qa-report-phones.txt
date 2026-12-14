@@ -1,0 +1,70 @@
+PASS [phone-landscape-844x390] title cover fully on screen and menu not over the art  :: {"cover":[145.359375,8.015625,414.625,381.984375],"menu":[428.625,86,698.625,234],"vw":844,"vh":390}
+PASS [phone-landscape-844x390] tap GRAND PRIX starts race  :: countdown
+PASS [phone-landscape-844x390] no control overlaps the bottom-right badge zone (190x56)  :: []
+PASS [phone-landscape-844x390] buttons don't overlap each other  :: []
+PASS [phone-landscape-844x390] buttons all on screen  :: {"btnL":[10,300,84,374],"btnR":[94,300,168,374],"btnG":[754,240,834,312],"btnB":[672,240,744,312],"btnH":[754,174,834,230],"btnI":[672,174,744,230],"wrap":[143.5,0,700.5,390],"vw":844,"vh":390,"mute":[8,8,68.3125,44],"fs":[782.953125,8,836,44]}
+PASS [phone-landscape-844x390] buttons clear of HUD + minimap; mute/fullscreen clear of HUD  :: {"hudTop":[143.5,0,700.5,62.6625],"mini":[148.721875,69.625,249.67812500000002,170.58125]}
+PASS [phone-landscape-844x390] touch GAS accelerates  :: 3
+PASS [phone-landscape-844x390] two fingers: lifting one releases only that button (pointer events)  :: {"both":true,"one":true,"none":true}
+PASS [phone-landscape-844x390] multi-touch: GAS held + RIGHT steers  :: {"da":0.8840000000000008,"v":3}
+PASS [phone-landscape-844x390] touch LEFT steers  :: -0.8840000000000008
+PASS [phone-landscape-844x390] touch DRIFT button drifts  :: 9.5
+PASS [phone-landscape-844x390] touch ITEM throws
+PASS [phone-landscape-844x390] touch BRAKE slows  :: -1
+PASS [phone-landscape-844x390] all buttons released (no stuck input)
+PASS [phone-landscape-844x390] results button on screen (race 1)  :: [356.15625,274.5,487.84375,318.5,844,390]
+PASS [phone-landscape-844x390] results button on screen (race 2)  :: [356.15625,274.5,487.84375,318.5,844,390]
+PASS [phone-landscape-844x390] results button on screen (race 3)  :: [328.421875,274.5,515.5625,318.5,844,390]
+PASS [phone-landscape-844x390] ending screen reached on phone
+PASS [phone-landscape-844x390] PLAY AGAIN button visible on phone  :: [291.46875,342,552.515625,386,844,390]
+PASS [phone-landscape-844x390] ending still on screen after 10 s (no loop)
+PASS [phone-landscape-844x390] tap PLAY AGAIN -> start screen
+PASS [phone-landscape-844x390] frame rate  :: [60.003934684241244,0.0524330560110309]
+PASS [phone-portrait-390x844] title cover fully on screen and menu not over the art  :: {"cover":[8,112.03125,381.984375,631.46875],"menu":[8,641.46875,382,685.46875],"vw":390,"vh":844}
+PASS [phone-portrait-390x844] tap GRAND PRIX starts race  :: countdown
+PASS [phone-portrait-390x844] no control overlaps the bottom-right badge zone (190x56)  :: []
+PASS [phone-portrait-390x844] buttons don't overlap each other  :: []
+PASS [phone-portrait-390x844] buttons all on screen  :: {"btnL":[12,750,86,824],"btnR":[96,750,170,824],"btnG":[298,694,378,766],"btnB":[216,694,288,766],"btnH":[298,628,378,684],"btnI":[216,628,288,684],"wrap":[0,48,390,321],"vw":390,"vh":844,"mute":[8,8,68.3125,44],"fs":[328.953125,8,382,44]}
+PASS [phone-portrait-390x844] buttons clear of HUD + minimap; mute/fullscreen clear of HUD  :: {"hudTop":[0,48,390,91.875],"mini":[3.65625,96.75,74.34375,167.4375]}
+PASS [phone-portrait-390x844] touch GAS accelerates  :: 3
+PASS [phone-portrait-390x844] two fingers: lifting one releases only that button (pointer events)  :: {"both":true,"one":true,"none":true}
+PASS [phone-portrait-390x844] multi-touch: GAS held + RIGHT steers  :: {"da":0.8840000000000008,"v":3}
+PASS [phone-portrait-390x844] touch LEFT steers  :: -0.8840000000000008
+PASS [phone-portrait-390x844] touch DRIFT button drifts  :: 9.5
+PASS [phone-portrait-390x844] touch ITEM throws
+PASS [phone-portrait-390x844] touch BRAKE slows  :: -1
+PASS [phone-portrait-390x844] all buttons released (no stuck input)
+PASS [phone-portrait-390x844] results button on screen (race 1)  :: [140.046875,484.75,249.953125,528.75,390,844]
+PASS [phone-portrait-390x844] results button on screen (race 2)  :: [140.046875,484.75,249.953125,528.75,390,844]
+PASS [phone-portrait-390x844] results button on screen (race 3)  :: [118.265625,484.75,271.734375,528.75,390,844]
+PASS [phone-portrait-390x844] ending screen reached on phone
+PASS [phone-portrait-390x844] PLAY AGAIN button visible on phone  :: [89.234375,516,300.765625,560,390,844]
+PASS [phone-portrait-390x844] ending still on screen after 10 s (no loop)
+PASS [phone-portrait-390x844] tap PLAY AGAIN -> start screen
+PASS [phone-portrait-390x844] frame rate  :: [60,0.0570540466322409]
+PASS resize/rotate portrait->landscape re-lays out canvas + controls  :: {"w1":390,"w2":[557,"touch-ui landscape"]}
+PASS [small-phone-360x640] title cover fully on screen and menu not over the art  :: {"cover":[9.359375,32.75,350.625,506.75],"menu":[8,516.75,352,560.75],"vw":360,"vh":640}
+PASS [small-phone-360x640] tap GRAND PRIX starts race  :: countdown
+PASS [small-phone-360x640] no control overlaps the bottom-right badge zone (190x56)  :: []
+PASS [small-phone-360x640] buttons don't overlap each other  :: []
+PASS [small-phone-360x640] buttons all on screen  :: {"btnL":[12,546,86,620],"btnR":[96,546,170,620],"btnG":[268,490,348,562],"btnB":[186,490,258,562],"btnH":[268,424,348,480],"btnI":[186,424,258,480],"wrap":[0,48,360,300],"vw":360,"vh":640,"mute":[8,8,68.3125,44],"fs":[298.953125,8,352,44]}
+PASS [small-phone-360x640] buttons clear of HUD + minimap; mute/fullscreen clear of HUD  :: {"hudTop":[0,48,360,88.5],"mini":[3.375,93,68.625,158.25]}
+PASS [small-phone-360x640] touch GAS accelerates  :: 3
+PASS [small-phone-360x640] two fingers: lifting one releases only that button (pointer events)  :: {"both":true,"one":true,"none":true}
+PASS [small-phone-360x640] multi-touch: GAS held + RIGHT steers  :: {"da":0.8840000000000008,"v":3}
+PASS [small-phone-360x640] touch LEFT steers  :: -0.8840000000000008
+PASS [small-phone-360x640] touch DRIFT button drifts  :: 9.5
+PASS [small-phone-360x640] touch ITEM throws
+PASS [small-phone-360x640] touch BRAKE slows  :: -1
+PASS [small-phone-360x640] all buttons released (no stuck input)
+PASS [small-phone-360x640] results button on screen (race 1)  :: [125.046875,382.25,234.953125,426.25,360,640]
+PASS [small-phone-360x640] results button on screen (race 2)  :: [125.046875,382.25,234.953125,426.25,360,640]
+PASS [small-phone-360x640] results button on screen (race 3)  :: [103.265625,382.25,256.734375,426.25,360,640]
+PASS [small-phone-360x640] ending screen reached on phone
+PASS [small-phone-360x640] PLAY AGAIN button visible on phone  :: [74.234375,410.5,285.765625,454.5,360,640]
+PASS [small-phone-360x640] ending still on screen after 10 s (no loop)
+PASS [small-phone-360x640] tap PLAY AGAIN -> start screen
+PASS [small-phone-360x640] frame rate  :: [60.003934684241244,0.053848658490449924]
+PASS no console errors / page errors  :: []
+
+68 passed, 0 failed

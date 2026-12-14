@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CAT KART">
+<meta name="application-name" content="CAT KART">
+<meta name="theme-color" content="#0d1524">
+<link rel="icon" href="__ICON__">
+<link rel="apple-touch-icon" href="__ICON__">
+<meta property="og:title" content="CAT KART: Birthday Edition">
+<meta property="og:description" content="A 16-bit kart racer starring Cat. Vodka, lipstick, stilettos and a lot of attitude.">
+<meta property="og:image" content="__OG__">
+<title>CAT KART: Birthday Edition</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    background: #000; overflow: hidden;
+    font-family: system-ui, sans-serif;
+    touch-action: none; overscroll-behavior: none;
+    user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    -webkit-text-size-adjust: 100%;
+    position: fixed; inset: 0;
+  }
+  #stage {
+    position: absolute; inset: 0; width: 100%; height: 100%; height: 100dvh;
+    background: #000; display: flex; align-items: center; justify-content: center;
+  }
+  #wrap { position: relative; width: 320px; height: 224px; flex: 0 0 auto; }
+  canvas#c {
+    display: block; width: 100%; height: 100%;
+    image-rendering: pixelated; image-rendering: crisp-edges;
+    background: #000; touch-action: none;
+  }
+  #touch { position: fixed; inset: 0; pointer-events: none; display: none; z-index: 4; }
+  #touch.on { display: block; }
+  #touch button {
+    pointer-events: auto; touch-action: none;
+    border: 3px solid rgba(255,255,255,0.45);
+    background: rgba(20,16,30,0.5);
+    color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
+    border-radius: 16px; opacity: 0.92;
+    -webkit-user-select: none; user-select: none;
+    min-width: 56px; min-height: 56px; padding: 0;
+    font-family: ui-monospace, "Courier New", monospace;
+  }
+  #touch button.held { background: rgba(232,180,60,0.62); border-color: #f0c840; }
+  .pad-left, .pad-right { position: absolute; pointer-events: none; }
+  .pad-left {
+    left: max(10px, env(safe-area-inset-left, 0px));
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    display: flex; gap: 10px;
+  }
+  /* Right cluster sits well above the bottom-right corner, which the host
+     (e.g. a "Powered by Netlify" badge) may cover. */
+  .pad-right {
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: max(78px, calc(env(safe-area-inset-bottom, 0px) + 66px));
+    display: grid; grid-template-columns: auto auto;
+    grid-template-areas: "item hop" "brake gas"; gap: 10px;
+  }
+  #btnL, #btnR { width: 74px; height: 74px; font-size: 28px; }
+  #btnI { grid-area: item; width: 72px; height: 56px; color: #ffd76a; }
+  #btnH { grid-area: hop; width: 80px; height: 56px; color: #9fe8ff; }
+  #btnB { grid-area: brake; width: 72px; height: 72px; }
+  #btnG { grid-area: gas; width: 80px; height: 72px; font-size: 16px; color: #b8ffb0; }
+  #btnFS, #btnMute {
+    position: fixed; top: max(8px, env(safe-area-inset-top, 0px)); z-index: 6;
+    border: 2px solid rgba(255,255,255,0.4); background: rgba(20,20,30,0.55);
+    color: #fff; font-weight: 800; font-size: 11px; letter-spacing: 0.06em;
+    border-radius: 10px; padding: 0 10px; height: 36px; touch-action: none;
+    font-family: ui-monospace, "Courier New", monospace;
+  }
+  #btnFS { right: max(8px, env(safe-area-inset-right, 0px)); display: none; }
+  #btnFS.show { display: block; }
+  #btnMute { left: max(8px, env(safe-area-inset-left, 0px)); display: none; }
+  body.touch-ui #btnMute { display: block; }
+  body.on-title #btnMute, body.on-overlay #btnMute { display: none; }
+
+  /* Portrait: canvas on top, controls docked below */
+  body.touch-ui.portrait #stage { flex-direction: column; justify-content: flex-start; }
+  body.touch-ui.portrait #wrap { margin-top: max(48px, calc(env(safe-area-inset-top, 0px) + 44px)); }
+  body.touch-ui.portrait #touch.on {
+    position: relative; inset: auto; width: 100%; flex: 1 1 auto;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  }
+  body.touch-ui.portrait .pad-left, body.touch-ui.portrait .pad-right {
+    position: relative; left: auto; right: auto; bottom: auto;
+  }
+  body.touch-ui.portrait .pad-right { margin-bottom: 58px; }
+
+  /* Overlays: title, results, final */
+  .ovl {
+    display: none; position: fixed; inset: 0; z-index: 5;
+    background: #0d1524; color: #fff;
+    padding: max(8px, env(safe-area-inset-top, 0px)) max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+    font-family: ui-monospace, "Courier New", monospace; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    text-shadow: 0 2px 0 #000;
+  }
+  .ovl.on { display: flex; }
+  #titleScreen { align-items: stretch; justify-content: center; }
+  .title-stage {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    width: 100%; height: 100%; min-height: 0; gap: 8px;
+  }
+  #titleCover {
+    display: block; max-width: 100%; max-height: calc(100% - 150px);
+    width: auto; height: auto; object-fit: contain; flex: 0 1 auto; min-height: 0;
+    box-shadow: 0 0 0 2px #e8b43c, 0 8px 28px rgba(0,0,0,0.6);
+  }
+  .title-ui { flex: 0 0 auto; text-align: center; width: 100%; max-width: 560px; }
+  .menu { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 2px 0 6px; }
+  .mbtn {
+    font: inherit; font-size: clamp(11px, 2.6vw, 14px); letter-spacing: 0.06em;
+    color: #fff; background: #1b1424; border: 3px solid #e8b43c; border-radius: 10px;
+    padding: 9px 12px; min-height: 44px; cursor: pointer; text-transform: uppercase;
+    text-shadow: 0 2px 0 #000; touch-action: manipulation;
+  }
+  .mbtn.sel { background: #e8b43c; color: #1b1024; text-shadow: none; }
+  .mbtn.pink { border-color: #ff5fa8; }
+  .mbtn.pink.sel { background: #ff5fa8; color: #1b1024; }
+  .mbtn.locked { opacity: 0.45; border-style: dashed; }
+  .hint { font-size: clamp(9px, 2vw, 11px); color: #e6dcc8; line-height: 1.5; }
+  .hint .gold { color: #ffd76a; }
+  #tmenuTrack { display: none; }
+  #tmenuTrack.on { display: flex; }
+  .blink { animation: blink 0.9s steps(1,end) infinite; color: #ffd76a; }
+  @keyframes blink { 0%,59% { opacity: 1; } 60%,100% { opacity: 0.25; } }
+  body.on-title #wrap, body.on-title #touch { visibility: hidden; }
+  body.on-overlay #touch { visibility: hidden; }
+
+  @media (orientation: landscape) and (max-height: 560px) {
+    .title-stage { flex-direction: row; gap: 14px; }
+    #titleCover { max-height: 100%; max-width: calc(100% - 290px); }
+    .title-ui { width: 270px; max-width: 52%; }
+    .menu { flex-direction: column; align-items: stretch; }
+  }
+
+  #resultScreen, #finalScreen {
+    align-items: center; justify-content: center; background: rgba(8,10,22,0.9);
+  }
+  .panel {
+    width: min(640px, 100%); max-height: 100%; overflow: auto;
+    background: #141022; border: 4px solid #e8b43c; border-radius: 14px;
+    padding: 12px 14px 14px; text-align: center;
+    box-shadow: 0 0 0 4px #000, 0 10px 40px rgba(0,0,0,0.6);
+  }
+  .panel h1 { margin: 0 0 4px; font-size: clamp(16px, 4.4vw, 30px); color: #ffd76a; letter-spacing: 0.08em; }
+  .panel h2 { margin: 0 0 8px; font-size: clamp(10px, 2.4vw, 15px); color: #ff8cc6; }
+  .standings { width: 100%; border-collapse: collapse; font-size: clamp(10px, 2.5vw, 16px); margin: 4px 0 8px; }
+  .standings td { padding: 3px 4px; border-bottom: 1px solid #2c2440; text-align: left; }
+  .standings td.r { text-align: right; }
+  .standings tr.me td { color: #ffd76a; background: #2a1e10; }
+  .sw { display: inline-block; width: 10px; height: 10px; border: 1px solid #000; margin-right: 6px; vertical-align: -1px; }
+  .rec { font-size: clamp(9px, 2.2vw, 14px); color: #9fe8ff; margin: 2px 0 8px; line-height: 1.5; }
+  .rec .new { color: #7dff8a; }
+  .final-top { display: flex; gap: 12px; align-items: center; justify-content: center; margin-bottom: 6px; }
+  #finalFace { width: clamp(70px, 20vw, 140px); height: auto; border: 3px solid #e8b43c; border-radius: 10px; image-rendering: auto; }
+  .trophy { font-size: clamp(12px, 3vw, 20px); line-height: 1.5; }
+  .gold-t { color: #ffd76a; } .silver-t { color: #dfe6ee; } .bronze-t { color: #e39a5a; } .none-t { color: #c8b8d8; }
+  .btnrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+  @media (orientation: landscape) and (max-height: 560px) {
+    .panel { padding: 8px 10px 10px; }
+    .standings td { padding: 1px 4px; }
+    #resultScreen, #finalScreen { padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+  }
+</style>
+</head>
+<body class="on-title">
+  <div id="stage">
+    <div id="wrap"><canvas id="c" width="320" height="224"></canvas></div>
+    <div id="touch" aria-hidden="true">
+      <div class="pad-left">
+        <button id="btnL" type="button" aria-label="Steer left">◀</button>
+        <button id="btnR" type="button" aria-label="Steer right">▶</button>
+      </div>
+      <div class="pad-right">
+        <button id="btnI" type="button" aria-label="Use item">ITEM</button>
+        <button id="btnH" type="button" aria-label="Hop and drift">DRIFT</button>
+        <button id="btnB" type="button" aria-label="Brake">BRAKE</button>
+        <button id="btnG" type="button" aria-label="Accelerate">GAS</button>
+      </div>
+    </div>
+  </div>
+  <button id="btnFS" type="button">FULL</button>
+  <button id="btnMute" type="button">SOUND</button>
+
+  <div id="titleScreen" class="ovl on">
+    <div class="title-stage">
+      <img id="titleCover" alt="CAT KART: Birthday Edition cover" src="__COVER__">
+      <div class="title-ui">
+        <div class="menu" id="tmenuMain">
+          <button class="mbtn sel" data-act="gp" type="button">Grand Prix</button>
+          <button class="mbtn pink" data-act="diva" type="button">Diva Cup</button>
+          <button class="mbtn" data-act="tt" type="button">Time Trial</button>
+        </div>
+        <div class="menu" id="tmenuTrack">
+          <button class="mbtn sel" data-trk="0" type="button">1 Prosecco Prom</button>
+          <button class="mbtn" data-trk="1" type="button">2 High St Sale</button>
+          <button class="mbtn" data-trk="2" type="button">3 Girls' Night</button>
+          <button class="mbtn" data-trk="back" type="button">Back</button>
+        </div>
+        <div class="hint" id="titleHint"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="resultScreen" class="ovl"><div class="panel" id="resultPanel"></div></div>
+  <div id="finalScreen" class="ovl"><div class="panel" id="finalPanel"></div></div>
+
+<script>
+const ASSET_FACE = "__FACE__";
+/*__GAME_JS__*/
+</script>
+</body>
+</html>

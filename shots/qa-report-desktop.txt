@@ -1,0 +1,49 @@
+PASS title cover fully visible (desktop)  :: {"w":456.46875,"h":634,"top":11.75,"bottom":645.75,"nat":720}
+PASS title text says CAT KART / Birthday Edition
+PASS Diva Cup locked before gold
+PASS Enter starts Grand Prix race 1 countdown  :: countdown PROSECCO PROMENADE
+PASS start grid: every kart on the road
+PASS rocket start boost (gas held on '1')  :: {"boost":61,"v":4.4}
+PASS accelerate with ArrowUp  :: {"v":3.56}
+PASS ArrowRight steers right (angle increases)  :: 1.248000000000001
+PASS ArrowLeft steers left (angle decreases)  :: -1.3000000000000012
+PASS ArrowDown brakes  :: {"v":-1}
+PASS hop + steer starts a drift  :: {"maxCharge":53.199999999999974}
+PASS drift charges and release gives mini-turbo  :: {"maxCharge":53.199999999999974,"boost":37}
+PASS item box pickup triggers roulette  :: 1
+PASS roulette grants an item  :: null
+PASS item vodka: thrown and hits BEV (wobble)  :: {"thrown":true,"hit":true}
+PASS item handbag: thrown and hits SHAZ (spin)  :: {"thrown":true,"hit":true}
+PASS item heel: thrown and hits TRISH (spin)  :: {"thrown":true,"hit":true}
+PASS handbag thrown backward when brake held  :: -0.9979079425795043
+PASS item bags: dropped behind and spins BEV  :: {"o":{"x":203.83292761085085,"y":428.4960110694659},"hit":true}
+PASS item rail: dropped behind and spins SHAZ  :: {"o":{"x":214.86438180802617,"y":388.51668827169306},"hit":true}
+PASS item lipstick: turbo boost  :: {"boost":59,"v":4.312}
+PASS item triple lipstick: 3 separate boosts  :: {"n1":3,"n2":2,"after":null}
+PASS item powder puff: blinds racers ahead  :: 4
+PASS player powdered by rival shows pink overlay
+PASS race 1: laps count 1->2->3 and race finishes  :: [1,2,3,4]
+PASS player recorded 3 lap times  :: 3
+PASS CPU rivals raced (progress > 2 laps each)  :: [1033,1056,1101,1107]
+PASS results screen visible with NEXT RACE
+PASS points awarded after race 1 (total 26)  :: [5,1,3,7,10]
+PASS Enter goes to race 2: HIGH STREET SALE  :: HIGH STREET SALE
+PASS race 3: GIRLS' NIGHT OUT  :: GIRLS' NIGHT OUT
+PASS jump ramp launches kart (night track)
+PASS last race results offers SEE CUP RESULTS
+PASS final championship screen shown
+PASS cup points total 78 after 3 races  :: [18,12,15,11,22]
+PASS ENDING stays put for 12 s: no auto-loop, sim frozen  :: {"before":{"race":2,"t":3500,"raceT":3320},"after":{"mode":"final","race":2,"t":3500,"raceT":3320,"fin":true,"title":false}}
+PASS final has 'PLAY AGAIN FROM THE START'  :: PLAY AGAIN FROM THE START
+PASS trophy saved to localStorage  :: {"gp":"silver"}
+PASS Play again returns to the title/start screen  :: title
+PASS restart begins at race 1 with points reset  :: {"mode":"countdown","cup":"gp","race":0,"track":"PROSECCO PROMENADE","x":561.4474650907451,"y":910.2799152278031,"a":-3.096013275986906,"v":0,"z":0,"prog":-24,"lap":1,"place":5,"item":null,"itemN":0,"roulette":0,"boost":0,"drift":0,"dcharge":0,"spin":0,"wobble":0,"blind":0,"finished":false,"raceT":0,"points":[0,0,0,0,0],"n":343,"objs":[],"paused":false}
+PASS best lap/race times saved in localStorage  :: {"gp0":3481,"gp1":4026,"gp2":3112}
+PASS time trial starts solo with 3 lipsticks  :: {"mode":"countdown","cup":"tt","race":0,"track":"PROSECCO PROMENADE","x":401.00983491994344,"y":892.006620952819,"a":-2.9556718988016177,"v":0,"z":0,"prog":-4,"lap":1,"place":1,"item":"triple","itemN":3,"roulette":0,"boost":0,"drift":0,"dcharge":0,"spin":0,"wobble":0,"blind":0,"finished":false,"raceT":0,"points":[0,0,0,0,0],"n":343,"objs":[],"paused":false}
+PASS time trial ghost saved after a record
+PASS ghost kart loaded for retry
+PASS Diva Cup starts once unlocked (faster CPUs)  :: diva
+PASS desktop frame rate ~60fps, frame work < 8ms  :: [59.99803285138123,0.8673602059476145]
+PASS no console errors / page errors  :: []
+
+47 passed, 0 failed
